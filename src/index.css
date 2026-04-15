@@ -1,0 +1,38 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Roboto:wght@300;400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Poppins", sans-serif;
+  --font-sans: "Roboto", sans-serif;
+  
+  --color-brand-orange: #FF6321;
+  --color-brand-orange-dark: #E85210;
+  --color-brand-light: #FFFFFF;
+  --color-brand-cream: #FFF9F5;
+}
+
+@layer base {
+  body {
+    @apply font-sans bg-brand-light text-slate-900 antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif font-bold tracking-tight;
+  }
+
+  ::selection {
+    @apply bg-brand-orange text-white;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-orange to-orange-400;
+  }
+  
+  .btn-primary {
+    @apply px-8 py-4 bg-brand-orange text-white rounded-full font-bold uppercase tracking-widest text-xs hover:bg-brand-orange-dark transition-all shadow-lg hover:shadow-brand-orange/30 active:scale-95;
+  }
+}
+
+
